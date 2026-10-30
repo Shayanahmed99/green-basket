@@ -1,0 +1,295 @@
+$green-main: #6B8E23;
+$green-light: #9ACD32;
+$brown-earth: #8B4513;
+$beige-bg: #F5F5DC;
+$cream: #FFF8E1;
+$dark-text: #2E2E2E;
+$white: #ffffff;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: $beige-bg;
+  color: $dark-text;
+  line-height: 1.6;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: $green-main;
+  color: $white;
+  padding: 10px 40px;
+  flex-wrap: wrap;
+  z-index: 1000;
+  
+  .logo-redirect{
+    text-decoration: none;
+    color: $white;
+  }
+
+  .logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .logo {
+      width: 100px;
+      height: 60px;
+      background-color: rgba(0, 0, 0, 0.1); /* light gray transparent box */
+        padding: 10px;
+        border-radius: 8px; /* rounded edges */
+    }
+
+    .site-name {
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+
+    a {
+      color: $white;
+      text-decoration: none;
+      font-weight: 500;
+
+      &:hover {
+        color: $green-light;
+      }
+    }
+  }
+
+  .auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    .login-dropdown {
+      position: relative;
+
+      .login-btn {
+        background-color: $brown-earth;
+        color: $white;
+        border: none;
+        padding: 8px 15px;
+        cursor: pointer;
+        border-radius: 5px;
+
+        &:hover {
+          background-color: darken($brown-earth, 30%);
+        }
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 100%; 
+        background-color: $white;
+        border-radius: 5px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+        a {
+          display: block;
+          padding: 10px;
+          color: $dark-text;
+          text-decoration: none;
+
+          &:hover {
+            background-color: $green-main;
+          }
+        }
+        
+      }
+
+      &:hover .dropdown-content {
+        display: block;
+        z-index: 1000;
+      }
+    }
+
+    .signup-btn {
+      background-color: $green-light;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: lighten($green-light, 10%);
+      }
+    }
+  }
+}
+
+.hero {
+  background: url('../images/hero.png') center/cover no-repeat;
+  color: $white;
+  text-align: center;
+  padding: 120px 20px;
+  position: relative;
+  margin-top: 20px;
+  z-index: 1;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: auto;
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 20px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+
+      .btn {
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-weight: 600;
+      }
+
+      .shop-btn {
+        background-color: $green-light;
+        color: $dark-text;
+      }
+
+      .sell-btn {
+        background-color: $brown-earth;
+        color: $white;
+      }
+    }
+  }
+}
+
+.featured {
+  padding: 50px 30px;
+  text-align: center;
+
+  h2 {
+    color: $green-main;
+    margin-bottom: 30px;
+  }
+
+  .product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+
+    .product-card {
+      border-radius: 10px;
+      width: 250px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+      img {
+        width: 100%;
+        border-radius: 10px;
+      }
+
+      h3 {
+        color: $brown-earth;
+        margin-top: 10px;
+      }
+    }
+  }
+}
+
+.stalls-bar {
+  padding: 30px;
+  background-color: lighten($beige-bg, 5%);
+  overflow-x: auto;
+  white-space: nowrap;
+
+  .stalls-list {
+    display: flex;
+    gap: 20px;
+  }
+
+  .stall-card {
+    background-color: $green-main;
+    color: $white;
+    padding: 15px 25px;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+}
+
+.benefits {
+  padding: 50px 30px;
+  text-align: center;
+
+  .benefit-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+
+    .benefit-card {
+      background-color: $cream;
+      border-radius: 10px;
+      width: 280px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+  }
+}
+
+.footer {
+  background-color: $green-main;
+  color: $white;
+  padding: 40px 20px;
+  margin-top: 50px;
+
+  .footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .footer-links a {
+    display: block;
+    color: $white;
+    text-decoration: none;
+
+    &:hover {
+      color: $green-light;
+    }
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9rem;
+  }
+}

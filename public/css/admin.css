@@ -1,0 +1,143 @@
+:root {
+    --primary: #2e7d32;
+    --secondary: #81c784;
+    --bg: #f5f7f6;
+    --card: #ffffff;
+    --text: #263238;
+    --muted: #607d8b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.navbar {
+    background: var(--primary);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+}
+
+.logout-btn {
+    margin-left: 1rem;
+    padding: 0.5rem 1rem;
+    background: #455a64;
+    border: none;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.admin-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: var(--card);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.card .big {
+    font-size: 2rem;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.pending-stalls table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.pending-stalls th, .pending-stalls td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.pending-stalls th {
+    background: #e8f5e9;
+    font-weight: 600;
+}
+
+.approve-btn {
+    background: #2fa02f;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin-right: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.reject-btn {
+    background: #d32f2f;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.recent-activities {
+    margin-top: 2rem;
+    background: var(--card);
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.recent-activities ul {
+    list-style-type: none;
+}
+
+.recent-activities li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    color: var(--muted);
+}
