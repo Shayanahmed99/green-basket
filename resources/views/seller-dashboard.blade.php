@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Seller Dashboard | Green Basket</title>
   <link rel="stylesheet" href="{{ asset('css/seller.css') }}" />
 </head>
@@ -91,7 +90,6 @@
                   <th>Stock</th>
                   <th>Category</th>
                   <th>Image</th>
-                  <th>Actions</th>
               </tr>
           </thead>
           <tbody id="products-body">
@@ -108,8 +106,7 @@
 <script>
 window.routes = {
     sellerStats: "{{ route('api.seller.stats') }}",
-    sellerProducts: "{{ route('api.seller.products') }}",
-    sellerOrders: "/seller/orders"
+    sellerProducts: "{{ route('api.seller.products') }}"
 };
 </script>
 <script src="{{ asset('js/dashboard.js') }}"></script>

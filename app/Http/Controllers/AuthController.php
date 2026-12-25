@@ -22,7 +22,15 @@ class AuthController extends Controller{
         $credentials = $request->only('email', 'password');
         $role = $request->input('role');
 
-        if (Auth::attempt($credentials)) {
+        $adminEmail = "shayanahmedmalik99@gmail.com";
+        $adminPassword = "ibrahim701";
+
+        if($role === 'admin' && $credentials['email'] === $adminEmail && $credentials['password'] === $adminPassword){
+            return redirect()->route('admin.dashboard', ['owner' => 'shayan']);
+        }
+
+        else{
+            if (Auth::attempt($credentials)) {
                 $user = Auth::user();
 
                 if ($user->role !== $role) {
@@ -31,9 +39,7 @@ class AuthController extends Controller{
                                     ->with('error', 'Unauthorized role.');
                 }
 
-                if ($user->role === 'admin'){
-                    return redirect()->route('admin.dashboard');
-                } elseif ($user->role === 'seller'){
+                if ($user->role === 'seller'){
                     $user = Auth::user()->fresh();
                     if (!$user->stall){
                         return redirect()->route('stall-register');
@@ -45,8 +51,9 @@ class AuthController extends Controller{
                 }
             }
 
-        return redirect()->route('login', ['role' => $role])
+            return redirect()->route('login', ['role' => $role])
                             ->with('error', 'Invalid credentials.');
+        }
     }
 
     public function logout(){

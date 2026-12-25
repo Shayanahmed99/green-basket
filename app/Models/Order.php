@@ -5,9 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model{
-        protected $primaryKey = 'order_id';
-        protected $fillable = ['stall_id', 'user_id', 'total', 'status'];
-        protected $casts = ['total' => 'decimal:2'];
 
         public function stall(){
             return $this->belongsTo(Stall::class, 'stall_id', 'stall_id');

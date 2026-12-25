@@ -20,15 +20,12 @@ async function loadStalls(searchTerm = "") {
             stalls.forEach(stall => {
                 const card = document.createElement("div");
                 card.className = "stall-card";
-                const image = stall.image_path
-                    ? `/storage/${stall.image_path}`
-                    : "/images/hero.png";
                 card.innerHTML = `
-                    <img src="${image}" alt="${stall.stall_name}">
+                    <img src="http://localhost/greenbasket/${stall.image_path}" alt="${stall.stall_name}">
                     <h3>${stall.stall_name}</h3>
                     <p>Owner: ${stall.owner_name}</p>
                     <p>${stall.description}</p>
-                    <a class="view-products" href="/shop?stall=${stall.stall_id}">View Products</a>
+                    <button class="view-products">View Products</button>
                 `;
                 grid.appendChild(card);
             });

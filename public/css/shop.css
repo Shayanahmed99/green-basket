@@ -6,19 +6,14 @@
     box-sizing: border-box;
     margin-top: 50px;
     font-family: Arial, sans-serif;
-    max-width: 1400px;
-    margin-left: auto;
-    margin-right: auto;
-    min-height: calc(100vh - 180px);
 }
 
 .sidebar {
-    background: #fff;
+    background: #f7f7f7;
     padding: 20px;
     border-radius: 6px;
     height: max-content;
-    border: 1px solid #e1ebe2;
-    box-shadow: 0 8px 24px rgba(46, 125, 50, .08);
+    border: 1px solid #ddd;
 }
 
 .sidebar h3 {
@@ -51,17 +46,11 @@
 }
 
 .shop-search {
-    width: 100%;
+    width: 45%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 14px;
-    outline: none;
-}
-
-.shop-search:focus {
-    border-color: #2e7d32;
-    box-shadow: 0 0 0 3px rgba(46, 125, 50, .12);
 }
 
 .stall-nav button {
@@ -92,12 +81,10 @@
     border: 1px solid #ddd;
     text-align: center;
     transition: 0.2s;
-    box-shadow: 0 5px 16px rgba(20, 45, 25, .06);
 }
 
 .product-card:hover {
-    box-shadow: 0px 10px 22px rgba(46, 125, 50, .14);
-    transform: translateY(-3px);
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
 }
 
 .product-card img {

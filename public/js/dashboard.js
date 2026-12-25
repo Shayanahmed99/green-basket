@@ -61,19 +61,8 @@ async function showProducts() {
                 <td>${p.stock} ${p.unit}</td> 
                 <td>${p.category}</td>
                 <td>${p.image_path ? `<img src="/storage/${p.image_path}" width="50" />` : ''}</td>
-                <td><button class="delete-product" data-id="${p.product_id}">Delete</button></td>
             `;
             tbody.appendChild(tr);
-        });
-        tbody.querySelectorAll('.delete-product').forEach(button => {
-            button.addEventListener('click', async () => {
-                if (!confirm('Delete this product?')) return;
-                await fetch(`/seller/products/${button.dataset.id}`, {
-                    method: 'DELETE',
-                    headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '' }
-                });
-                showProducts();
-            });
         });
     } catch (err) {
         console.error('Error fetching products:', err);

@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Shop</title>
     <link rel="stylesheet" href="..\css\home.css">
     <link rel="stylesheet" href="..\css\shop.css">
@@ -21,7 +20,7 @@
       <a href="{{route('index')}}">Home</a>
       <a href="{{route('shop')}}">Shop</a>
       <a href="{{route('stalls')}}">Stalls</a>
-      <a href="#" class="cart-link">My Cart (<span class="cart-count">0</span>)</a>
+      <a href="#">My Cart</a>
       <a href="{{route('index')}}#about">About Us</a>
       <a href="{{route('index')}}#contact">Contact</a>
     </nav>
@@ -71,10 +70,10 @@
             <div class="filter-section">
                 <h4>Categories</h4>
                 <ul>
-                    <li><label><input type="checkbox" value="fruits"> Fruits</label></li>
-                    <li><label><input type="checkbox" value="vegetables"> Vegetables</label></li>
-                    <li><label><input type="checkbox" value="dairy"> Dairy</label></li>
-                    <li><label><input type="checkbox" value="grains"> Grains</label></li>
+                    <li><input type="checkbox"> Fruits</li>
+                    <li><input type="checkbox"> Vegetables</li>
+                    <li><input type="checkbox"> Dairy</li>
+                    <li><input type="checkbox"> Grains</li>
                 </ul>
             </div>
 
@@ -87,9 +86,9 @@
             <div class="filter-section">
                 <h4>Sort By</h4>
                 <select>
-                    <option value="">Relevance</option>
-                    <option value="price_asc">Price: Low to High</option>
-                    <option value="price_desc">Price: High to Low</option>
+                    <option>Relevance</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
                 </select>
             </div>
         </aside>
@@ -117,11 +116,9 @@
     </main>
     <script>
       window.routes = {
-        buyerProducts: "{{ route('api.buyer.products') }}",
-        checkout: "/buyer/checkout"
+        buyerProducts: "{{ route('api.buyer.products') }}"
     };
     </script>
-    <script src="{{ asset('js/cart.js') }}"></script>
     <script src="{{ asset('js\products.js') }}"></script>
 </body>
 </html>

@@ -25,20 +25,14 @@ function displayFeaturedProducts(products) {
   products.forEach(product => {
     const card = document.createElement('div');
     card.className = 'product-card';
-    const image = product.image_path
-      ? `/storage/${product.image_path}`
-      : '/images/hero.png';
     card.innerHTML = `
-  <img src="${image}" alt="${product.name}">
-  <h3>${product.name}</h3>
-  <p>From: ${product.stall_name ?? 'Unknown Stall'}</p>
-  <p class="price">Rs ${product.price} / ${product.unit ?? 'unit'}</p>
-  <button class="add-to-cart" data-product-id="${product.id}">Add to Cart</button>
+      <img src="/storage/${product.image_path}" alt="${product.name}">
+      <h3>${product.name}</h3>
+      <p>From: ${product.stall_name ?? 'Unknown Stall'}</p>
+      <p class="price">Rs ${product.price} / ${product.unit ?? 'unit'}</p>
+      <button class="add-to-cart">Add to Cart</button>
     `;
     grid.appendChild(card);
-    card.querySelector('.add-to-cart').addEventListener('click', () => {
-  if (window.addProductToCart) window.addProductToCart(product.id);
-    });
   });
 }
 
@@ -61,3 +55,4 @@ fetch(window.routes.topStalls)
     }
   })
   .catch(err => console.error(err));
+
