@@ -1,0 +1,67 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: green-basket
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: green-basket
+  template:
+    metadata:
+      labels:
+        app: green-basket
+    spec:
+      containers:
+        - name: green-basket
+          image: shayanmalik99/green-basket:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          env:
+            - name: APP_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: app-secret
+                  key: app-key
+            - name: APP_ENV
+              value: production
+            - name: APP_DEBUG
+              value: "false"
+            - name: APP_URL
+              value: http://52.194.112.114:30080
+            - name: DB_CONNECTION
+              value: mysql
+            - name: DB_HOST
+              value: mysql-service
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_DATABASE
+              value: green_basket
+            - name: DB_USERNAME
+              value: greenbasket
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: user-password
+            - name: CACHE_STORE
+              value: file
+            - name: SESSION_DRIVER
+              value: file
+            - name: QUEUE_CONNECTION
+              value: sync
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: green-basket-service
+spec:
+  type: NodePort
+  selector:
+    app: green-basket
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080
