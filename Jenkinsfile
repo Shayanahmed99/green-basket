@@ -1,8 +1,12 @@
 pipeline {
     agent any
 
+    environment {
+        KUBECONFIG = '/var/lib/jenkins/.kube/config'
+    }
+
     parameters {
-        string(name: 'DOCKERHUB_USERNAME', defaultValue: 'your-dockerhub-username', description: 'Docker Hub username')
+        string(name: 'DOCKERHUB_USERNAME', defaultValue: 'shayanmalik99', description: 'Docker Hub username')
         string(name: 'DOCKERHUB_REPOSITORY', defaultValue: 'green-basket', description: 'Docker Hub image repository')
         string(name: 'K8S_NAMESPACE', defaultValue: 'default', description: 'Kubernetes namespace')
         string(name: 'K8S_DEPLOYMENT', defaultValue: 'green-basket', description: 'Kubernetes Deployment name')
@@ -25,9 +29,9 @@ pipeline {
                 checkout scm
 
                 script {
-                    if (params.DOCKERHUB_USERNAME == 'your-dockerhub-username' ||
-                        params.DOCKERHUB_REPOSITORY == 'your-image-repository') {
-                        error('Set your Docker Hub username and repository before building.')
+                    if (!params.DOCKERHUB_USERNAME?.trim() ||
+                        !params.DOCKERHUB_REPOSITORY?.trim()) {
+                        error('Docker Hub username and repository are required.')
                     }
 
                     env.IMAGE_NAME = "${params.DOCKERHUB_USERNAME}/${params.DOCKERHUB_REPOSITORY}"
@@ -42,6 +46,7 @@ pipeline {
                     set -eu
                     docker --version
                     kubectl version --client
+                    kubectl cluster-info
                 '''
             }
         }
@@ -93,23 +98,22 @@ pipeline {
 
         stage('Deploy to K3s') {
             steps {
-                withCredentials([file(
-                    credentialsId: 'k3s-kubeconfig',
-                    variable: 'KUBECONFIG'
-                )]) {
-                    sh '''
-                        set -eu
+                sh '''
+                    set -eu
 
-                        kubectl set image \
-                            "deployment/$K8S_DEPLOYMENT" \
-                            "$K8S_CONTAINER=$IMAGE_NAME:$IMAGE_TAG" \
-                            --namespace "$K8S_NAMESPACE"
-                        kubectl rollout status \
-                            "deployment/$K8S_DEPLOYMENT" \
-                            --namespace "$K8S_NAMESPACE" \
-                            --timeout=180s
-                    '''
-                }
+                    kubectl apply -f k8s/mysql.yaml
+                    kubectl apply -f k8s/app.yaml
+
+                    kubectl set image \
+                        "deployment/$K8S_DEPLOYMENT" \
+                        "$K8S_CONTAINER=$IMAGE_NAME:$IMAGE_TAG" \
+                        --namespace "$K8S_NAMESPACE"
+
+                    kubectl rollout status \
+                        "deployment/$K8S_DEPLOYMENT" \
+                        --namespace "$K8S_NAMESPACE" \
+                        --timeout=180s
+                '''
             }
         }
     }
