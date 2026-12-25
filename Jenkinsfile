@@ -35,7 +35,10 @@ pipeline {
                     }
 
                     env.IMAGE_NAME = "${params.DOCKERHUB_USERNAME}/${params.DOCKERHUB_REPOSITORY}"
-                    env.IMAGE_TAG = "${env.BUILD_NUMBER}-${env.GIT_COMMIT.take(7)}"
+                    env.IMAGE_TAG = "${env.BUILD_NUMBER}-${sh(
+                        script: 'git rev-parse --short HEAD',
+                        returnStdout: true
+                    ).trim()}"
                 }
             }
         }
