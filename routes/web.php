@@ -10,6 +10,16 @@ use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\ProductController;
 
 Route::get('/', function () {
+    $delayFile = base_path('RESPONSE_DELAY');
+
+    $delay = file_exists($delayFile)
+        ? (int) trim(file_get_contents($delayFile))
+        : 0;
+
+    if ($delay > 0) {
+        sleep(min($delay, 30));
+    }
+
     return view('index');
 })->name("index");
 
